@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tags</h1>
+<div class="tags-page">
+    {% for tag_data in tags %}
+    <section id="{{ tag_data.name }}" class="tag-section">
+        <h2>{{ tag_data.name }}</h2>
+        <ul class="tag-posts">
+            {% for post in tag_data.posts %}
+            <li>
+                <a href="/posts/{{ post.slug }}.html">{{ post.title }}</a>
+                <span class="date">{{ post.date }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}
